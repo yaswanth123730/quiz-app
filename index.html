@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="card">
+                <h1>🧠 Knowledge Quiz</h1>
+                <p>Test your knowledge with our interactive quiz!</p>
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <span class="info-label">Questions:</span>
+                        <span class="info-value">10</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Time per question:</span>
+                        <span class="info-value">30 seconds</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Passing score:</span>
+                        <span class="info-value">70%</span>
+                    </div>
+                </div>
+                <button id="start-btn" class="btn btn--primary btn--lg">
+                    Start Quiz
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Question <span id="current-question">1</span> of <span id="total-questions">10</span></span>
+                        <span>Score: <span id="current-score">0</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="timer-container">
+                    <div class="timer-circle">
+                        <svg class="timer-svg" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="timer-background"></circle>
+                            <circle cx="50" cy="50" r="45" class="timer-progress" id="timer-progress"></circle>
+                        </svg>
+                        <div class="timer-text">
+                            <span id="timer-seconds">30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="card">
+                    <h2 id="question-text">Question text will appear here</h2>
+                    <div id="options-container" class="options-container">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback-container" class="feedback-container hidden">
+                <div class="feedback-card">
+                    <div id="feedback-result" class="feedback-result"></div>
+                    <div id="feedback-explanation" class="feedback-explanation"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen hidden">
+            <div class="card results-card">
+                <h1>🎉 Quiz Complete!</h1>
+                <div class="score-display">
+                    <div class="final-score">
+                        <span id="final-score">0</span><span class="score-total">/10</span>
+                    </div>
+                    <div class="percentage">
+                        <span id="final-percentage">0</span>%
+                    </div>
+                </div>
+                
+                <div class="performance-message">
+                    <div id="performance-icon" class="performance-icon">🎯</div>
+                    <p id="performance-text">Great job!</p>
+                </div>
+
+                <div class="results-breakdown">
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Correct answers:</span>
+                        <span id="correct-answers" class="breakdown-value">0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Incorrect answers:</span>
+                        <span id="incorrect-answers" class="breakdown-value">0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Time taken:</span>
+                        <span id="time-taken" class="breakdown-value">0s</span>
+                    </div>
+                </div>
+
+                <button id="restart-btn" class="btn btn--primary btn--lg">
+                    Take Quiz Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
